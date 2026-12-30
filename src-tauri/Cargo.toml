@@ -1,6 +1,6 @@
 [package]
 name = "lingyun"
-version = "1.0.100"
+version = "1.010.0"
 description = "Lingyun — Local Chess Engine Studio"
 authors = ["Fahzan Dewantara <fahzandewantara323@gmail.com>"]
 edition = "2021"

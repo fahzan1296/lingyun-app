@@ -1,7 +1,7 @@
 {
   "name": "lingyun",
   "private": true,
-  "version": "1.0.100",
+  "version": "1.00.0",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
