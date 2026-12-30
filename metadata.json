@@ -1,0 +1,6 @@
+{
+  "name": "Lingyun",
+  "description": "Local cross-platform chess workstation and LY-Net v1 (.ly1) NNUE analysis studio for the Lingyun Rust UCI chess engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
