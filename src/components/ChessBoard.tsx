@@ -425,7 +425,7 @@ export const ChessBoard: React.FC<ChessBoardProps> = ({
               const dx = p2.x - p1.x;
               const dy = p2.y - p1.y;
               const len = Math.hypot(dx, dy) || 1;
-              const shrink = 3.2;
+              const shrink = 0;
               const x2 = p2.x - (dx / len) * shrink;
               const y2 = p2.y - (dy / len) * shrink;
               return (

@@ -232,6 +232,10 @@ export interface Translations {
   languageLabel: string;
   boardThemeLabel: string;
   soundEffectsLabel: string;
+  paletteWalnut: string;
+  paletteSlate: string;
+  paletteForest: string;
+  paletteStone: string;
 
   // Terms & Conditions + Dataset Policy + Consent Modal
   termsTitle: string;
@@ -497,6 +501,10 @@ const EN: Translations = {
   languageLabel: 'Display Language',
   boardThemeLabel: 'Board Surface Palette',
   soundEffectsLabel: 'Chess Audio Cues',
+  paletteWalnut: 'Walnut (Cream)',
+  paletteSlate: 'Slate (Gray)',
+  paletteForest: 'Forest (Green)',
+  paletteStone: 'Stone (Gray)',
 
   termsTitle: 'Terms & Conditions',
   termsModalSubtitle: '',
@@ -761,6 +769,10 @@ const ID: Translations = {
   languageLabel: 'Bahasa Tampilan',
   boardThemeLabel: 'Palet Permukaan Papan',
   soundEffectsLabel: 'Efek Suara Catur',
+  paletteWalnut: 'Walnut (Krem)',
+  paletteSlate: 'Slate (Abu)',
+  paletteForest: 'Hutan (Hijau)',
+  paletteStone: 'Batu (Abu-abu)',
 
   termsTitle: 'Syarat & Ketentuan',
   termsModalSubtitle: '',
@@ -1018,6 +1030,10 @@ const ZH: Translations = {
   languageLabel: '界面语言',
   boardThemeLabel: '棋盘材质配色',
   soundEffectsLabel: '走子音效',
+  paletteWalnut: '胡桃木 (奶油色)',
+  paletteSlate: '石板 (灰色)',
+  paletteForest: '森林 (绿色)',
+  paletteStone: '石头 (灰色)',
 
   termsTitle: '使用条款',
   termsModalSubtitle: '',
@@ -1278,6 +1294,10 @@ const JA: Translations = {
   languageLabel: '表示言語',
   boardThemeLabel: '盤面カラーテーマ',
   soundEffectsLabel: '効果音',
+  paletteWalnut: 'ウォルナット (クリーム)',
+  paletteSlate: 'スレート (グレー)',
+  paletteForest: 'フォレスト (緑)',
+  paletteStone: 'ストーン (グレー)',
 
   termsTitle: '利用規約',
   termsModalSubtitle: '',

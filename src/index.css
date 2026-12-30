@@ -36,6 +36,14 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 20px);
+}
+
 /* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
@@ -47,18 +55,18 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(184, 150, 90, 0.28);
-  border-radius: 3px;
+  background: rgba(184, 150, 90, 28%);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(184, 150, 90, 0.5);
+  background: rgba(180, 140, 80, 50%);
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: 00.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 000.001ms !important;
   }
 }

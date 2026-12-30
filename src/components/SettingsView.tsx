@@ -67,6 +67,13 @@ interface SettingsViewProps {
 
 const BOARD_THEMES: BoardTheme[] = ['walnut', 'slate', 'forest', 'stone'];
 
+const PALETTE_LABEL_KEYS: Record<BoardTheme, keyof Translations> = {
+  walnut: 'paletteWalnut',
+  slate: 'paletteSlate',
+  forest: 'paletteForest',
+  stone: 'paletteStone',
+};
+
 function formatMs(ms: number): string {
   if (ms >= 1000) return `${(ms / 1000).toFixed(ms % 1000 === 0 ? 0 : 1)}s`;
   return `${ms}ms`;
@@ -142,29 +149,32 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         <aside className="lg:col-span-3">
-          <nav
-            aria-label="Settings categories"
-            className="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0"
-          >
-            {sections.map((item) => {
-              const active = section === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setSection(item.id)}
-                  className={`flex items-center gap-2.5 px-3.5 py-2.5 min-h-[42px] rounded-md text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 text-left ${
-                    active
-                      ? 'bg-[#FCFBF7] dark:bg-[#181B20] border border-[#B8965A]/70 text-[#141C24] dark:text-[#F5F1E8]'
-                      : 'border border-transparent text-[#4E5A67] dark:text-[#B8C0CC] hover:text-[#141C24] dark:hover:text-[#F5F1E8] hover:bg-[#141C24]/5 dark:hover:bg-[#F5F1E8]/5'
-                  }`}
-                >
-                  <span className={active ? 'text-[#B8965A]' : ''}>{item.icon}</span>
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-          </nav>
+          <div className="relative overflow-x-auto pb-1 lg:pb-0 lg:overflow-visible">
+            <nav
+              aria-label="Settings categories"
+              className="flex lg:flex-col gap-1"
+            >
+              {sections.map((item) => {
+                const active = section === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSection(item.id)}
+                    className={`flex items-center gap-2.5 px-3.5 py-2.5 min-h-[42px] rounded-md text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 text-left ${
+                      active
+                        ? 'bg-[#FCFBF7] dark:bg-[#181B20] border border-[#B8965A]/70 text-[#141C24] dark:text-[#F5F1E8]'
+                        : 'border border-transparent text-[#4E5A67] dark:text-[#B8C0CC] hover:text-[#141C24] dark:hover:text-[#F5F1E8] hover:bg-[#141C24]/5 dark:hover:bg-[#F5F1E8]/5'
+                    }`}
+                  >
+                    <span className={active ? 'text-[#B8965A]' : ''}>{item.icon}</span>
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+            <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-r from-transparent to-[#141C24]/20 dark:to-[#F5F1E8]/20 pointer-events-none lg:hidden" />
+          </div>
         </aside>
 
         <div className="lg:col-span-9 space-y-6">
@@ -245,7 +255,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                           <span className="w-1/2 h-full" style={{ backgroundColor: pal.light }} />
                           <span className="w-1/2 h-full" style={{ backgroundColor: pal.dark }} />
                         </span>
-                        <span>{pal.label}</span>
+                        <span>{t[PALETTE_LABEL_KEYS[id]]}</span>
                       </button>
                     );
                   })}
@@ -273,13 +283,17 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         role="switch"
                         aria-checked={row.checked}
                         onClick={row.toggle}
-                        className={`px-3 py-1.5 min-h-[34px] rounded-md text-xs font-medium transition-colors ${
+                        className={`relative inline-flex w-12 h-6 items-center rounded-full transition-colors ${
                           row.checked
-                            ? 'bg-[#B8965A] text-[#141C24] font-semibold'
-                            : 'bg-[#141C24]/10 dark:bg-[#F5F1E8]/10 text-[#4E5A67] dark:text-[#B8C0CC]'
+                            ? 'bg-[#B8965A]'
+                            : 'bg-[#141C24]/10 dark:bg-[#F5F1E8]/10'
                         }`}
                       >
-                        {row.checked ? t.enabled : t.disabled}
+                        <span
+                          className={`block w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
+                            row.checked ? 'translate-x-5' : 'translate-x-1'
+                          }`}
+                        />
                       </button>
                     </div>
                   ))}
@@ -461,13 +475,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     role="switch"
                     aria-checked={options.useBook}
                     onClick={() => onUpdateOptions({ useBook: !options.useBook })}
-                    className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors min-h-[36px] ${
-                      options.useBook
-                        ? 'bg-[#B8965A] text-[#141C24] font-semibold'
-                        : 'bg-[#141C24]/10 dark:bg-[#F5F1E8]/10 text-[#4E5A67] dark:text-[#B8C0CC]'
+                    className={`relative inline-flex w-12 h-6 items-center rounded-full transition-colors ${
+                      options.useBook ? 'bg-[#B8965A]' : 'bg-[#141C24]/10 dark:bg-[#F5F1E8]/10'
                     }`}
                   >
-                    {options.useBook ? t.enabled : t.disabled}
+                    <span
+                      className={`block w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
+                        options.useBook ? 'translate-x-5' : 'translate-x-1'
+                      }`}
+                    />
                   </button>
                 </div>
               </div>

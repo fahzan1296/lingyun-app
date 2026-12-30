@@ -48,8 +48,8 @@ interface ModelStudioProps {
 }
 
 function formatBytes(bytes: number): string {
-  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MiB`;
-  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)} KiB`;
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2).replace('.', ',')} MiB`;
+  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1).replace('.', ',')} KiB`;
   return `${bytes} B`;
 }
 
@@ -146,8 +146,7 @@ export const ModelStudio: React.FC<ModelStudioProps> = ({
     setUciInput('');
   };
 
-  return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-6 pb-24">
       <div>
         <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#141C24] dark:text-[#F5F1E8] tracking-tight">
           {t.modelStudioTitle}
@@ -274,55 +273,6 @@ export const ModelStudio: React.FC<ModelStudioProps> = ({
           })}
         </div>
       </section>
-
-      {/* Drag & Drop Local .ly1 Loader */}
-      <div
-        onDragOver={(e) => {
-          e.preventDefault();
-          setDragging(true);
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setDragging(false);
-          const file = e.dataTransfer.files?.[0];
-          void handleFile(file);
-        }}
-        className={`rounded-lg border border-dashed p-5 transition-colors ${
-          dragging
-            ? 'border-[#B8965A] bg-[#B8965A]/10'
-            : 'border-[#141C24]/25 dark:border-[#F5F1E8]/20 bg-[#FCFBF7] dark:bg-[#181B20]'
-        }`}
-      >
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept=".ly1,application/octet-stream"
-          className="hidden"
-          onChange={(e) => {
-            void handleFile(e.target.files?.[0]);
-            e.target.value = '';
-          }}
-        />
-
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <p className="text-sm font-semibold text-[#141C24] dark:text-[#F5F1E8]">
-              {t.dropLy1Title}
-            </p>
-            <p className="text-xs text-[#4E5A67] dark:text-[#B8C0CC]">{t.dropLy1Sub}</p>
-          </div>
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-md bg-[#B8965A] text-[#141C24] text-xs font-semibold hover:bg-[#c7a568] transition-colors whitespace-nowrap shrink-0"
-          >
-            <Upload className="w-4 h-4" />
-            {t.selectLy1Btn}
-          </button>
-        </div>
-      </div>
-
       {/* Fetch One Specific .ly1 via Direct URL */}
       <section className="rounded-lg border border-[#141C24]/12 dark:border-[#F5F1E8]/12 bg-[#FCFBF7] dark:bg-[#181B20] p-5 space-y-3">
         <div className="flex items-center gap-2">

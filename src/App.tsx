@@ -1344,7 +1344,7 @@ export default function App() {
   const boardArrows = useMemo<BoardArrow[]>(() => {
     if (editorActive) return [];
     if (activeTab === 'play' && hintMove) {
-      return [{ from: hintMove.from, to: hintMove.to, color: '#B8965A', opacity: 0.9 }];
+      return [{ from: hintMove.from, to: hintMove.to, color: '#B8965A', opacity: 1.0 }];
     }
     if (activeTab === 'analyze' && pvLines.length > 0) {
       return pvLines
@@ -1353,7 +1353,7 @@ export default function App() {
           from: l.movesUci[0].slice(0, 2),
           to: l.movesUci[0].slice(2, 4),
           color: idx === 0 ? '#B8965A' : '#64748B',
-          opacity: idx === 0 ? 0.85 : 0.45,
+          opacity: idx === 0 ? 1.0 : 0.45,
         }));
     }
     return [];
@@ -1628,7 +1628,7 @@ export default function App() {
                     className="inline-flex items-center gap-1.5 px-2.5 py-2 min-h-[40px] rounded-md text-xs font-medium text-[#4E5A67] dark:text-[#B8C0CC] hover:text-[#141C24] dark:hover:text-[#F5F1E8] hover:bg-[#141C24]/6 dark:hover:bg-[#F5F1E8]/8 transition-colors whitespace-nowrap"
                   >
                     <Settings className="w-3.5 h-3.5" />
-                    {t.navSettings}
+                    Tampilan
                   </button>
                 </div>
 
@@ -2279,7 +2279,7 @@ export default function App() {
                     <>
                       {/* Live MultiPV Engine Lines + Custom Analysis Depth & Time */}
                       <div className="rounded-lg border border-[#141C24]/12 dark:border-[#F5F1E8]/12 bg-[#FCFBF7] dark:bg-[#181B20] p-4 space-y-3">
-                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#141C24]/10 dark:border-[#F5F1E8]/10">
+                        <div className="flex flex-wrap items-center justify-between gap-2 sm:flex-nowrap sm:gap-3 pb-2 border-b border-[#141C24]/10 dark:border-[#F5F1E8]/10">
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
@@ -2299,7 +2299,7 @@ export default function App() {
                               )}
                             </button>
                             <span className="font-mono text-xs text-[#4E5A67] dark:text-[#B8C0CC] tabular-nums">
-                              {pvLines[0] ? `Depth ${pvLines[0].depth}` : ''}
+                              {pvLines[0] ? `D${pvLines[0].depth}/${analyzeDepth === 0 ? '∞' : analyzeDepth}` : ''}
                             </span>
                           </div>
 
@@ -2375,7 +2375,7 @@ export default function App() {
                           </label>
                         </div>
 
-                        <div className="divide-y divide-[#141C24]/8 dark:divide-[#F5F1E8]/8">
+                        <div className="pb-24 pb-safe divide-y divide-[#141C24]/8 dark:divide-[#F5F1E8]/8">
                           {pvLines.length === 0 ? (
                             <p className="py-4 text-xs text-[#4E5A67] dark:text-[#B8C0CC]">
                               {analysisRunning ? t.computingLines : t.analysisPaused}
