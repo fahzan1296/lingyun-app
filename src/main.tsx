@@ -45,6 +45,10 @@ class AppErrorBoundary extends React.Component<
   }
 }
 
+// Service workers can serve stale assets inside the Android WebView.
+if ('serviceWorker' in navigator && 'Capacitor' in window) {
+  navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister()));
+}
 createRoot(document.getElementById('root')!).render(
   <AppErrorBoundary>
     <App />
