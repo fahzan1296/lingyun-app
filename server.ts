@@ -36,13 +36,11 @@ interface FirebaseAppletConfig {
 }
 
 function loadProjectId(): string {
-  const cfgPath = path.resolve(__dirname, 'firebase-applet-config.json');
-  const raw = fs.readFileSync(cfgPath, 'utf8');
-  const parsed = JSON.parse(raw) as FirebaseAppletConfig;
-  if (!parsed.projectId) {
-    throw new Error('Missing projectId in firebase-applet-config.json');
+  const projectId = process.env.FIREBASE_PROJECT_ID;
+  if (!projectId) {
+    throw new Error('Missing FIREBASE_PROJECT_ID environment variable');
   }
-  return parsed.projectId;
+  return projectId;
 }
 
 const firebaseProjectId = loadProjectId();
