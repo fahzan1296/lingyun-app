@@ -7,7 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/fahzan1296/lingyun-app?style=flat-square)](https://github.com/fahzan1296/lingyun-app/releases)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](LICENSE)
 
-Play · Analyze · Train models — fully offline on **Windows**, **Linux**, and **macOS**.
+Play · Analyze · Train models — fully offline on **Windows**, **Linux**, **macOS**, and **Android**.
 
 </div>
 
@@ -24,7 +24,7 @@ Play · Analyze · Train models — fully offline on **Windows**, **Linux**, and
 | **Model Studio** | Load local `.ly1` weights or fetch from GitHub Releases |
 | **Analysis Tools** | Eval graph, threat inspector, position editor, MultiPV |
 | **Game Archive** | Save games locally as PGN |
-| **PWA + Desktop** | Installable web app plus native Tauri bundles |
+| **PWA + Desktop + Mobile** | Installable web app, Tauri desktop bundles, Capacitor Android APK |
 
 ---
 
@@ -37,6 +37,7 @@ Grab prebuilt binaries from [GitHub Releases](https://github.com/fahzan1296/ling
 | Windows | `.msi`, NSIS `.exe` installer |
 | Linux | `.deb`, `.AppImage` |
 | macOS | `.dmg`, `.app` bundle |
+| Android | Debug `.apk` (Capacitor build) |
 
 ### Model Weights
 
@@ -67,6 +68,19 @@ npm run build
 npx tauri build    # produces installers under src-tauri/target/release/bundle/
 ```
 
+### Build Android APK
+
+Requires JDK 17 + Android SDK.
+
+```sh
+npm run build
+npx cap add android
+npx cap sync android
+cd android && ./gradlew assembleDebug
+```
+
+APK output: `android/app/build/outputs/apk/debug/app-debug.apk`.
+
 ---
 
 ## 🏗️ Architecture
@@ -76,6 +90,7 @@ src/            React UI + components
 src/engine/     In-browser chess engine (Web Worker), .ly1 loader, Polyglot book
 public/         Static assets + Perfect2023.bin
 src-tauri/      Tauri v2 desktop shell (Rust)
+capacitor.config.ts  Capacitor Android configuration
 server.ts       Optional Express server for cloud sync features
 ```
 
