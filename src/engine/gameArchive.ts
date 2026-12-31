@@ -55,5 +55,5 @@ export function downloadPgnFile(pgn: string, fileName: string): void {
   a.href = url;
   a.download = fileName.endsWith('.pgn') ? fileName : `${fileName}.pgn`;
   a.click();
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 0);
 }
