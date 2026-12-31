@@ -224,7 +224,6 @@ export interface Translations {
   settingsDesc: string;
   settingsSecAppearance: string;
   settingsSecEngine: string;
-  settingsSecDataset: string;
   settingsSecBuild: string;
   themeModeLabel: string;
   darkMode: string;
@@ -266,16 +265,6 @@ export interface Translations {
   legalTabPrivacy: string;
   legalTabLicense: string;
 
-  dbAccountTitle: string;
-  dbSignedIn: string;
-  dbSignInHint: string;
-  dbSignInGoogleBtn: string;
-  dbSignOutBtn: string;
-  dbParquetTitle: string;
-  dbParquetDesc: string;
-  dbThresholdLabel: string;
-  dbCompileNowBtn: string;
-  dbRecentBatches: string;
 }
 
 const EN: Translations = {
@@ -493,7 +482,6 @@ const EN: Translations = {
     'Configure appearance, language, board behavior, local UCI engine defaults, dataset contribution privacy, and native cross-platform packaging in one structured workspace.',
   settingsSecAppearance: 'Appearance & Language',
   settingsSecEngine: 'Engine & UCI',
-  settingsSecDataset: 'Database & Parquet',
   settingsSecBuild: 'Build & Install',
   themeModeLabel: 'Interface Theme',
   darkMode: 'Dark',
@@ -534,16 +522,6 @@ const EN: Translations = {
   legalTabPrivacy: 'Privacy',
   legalTabLicense: 'Apache-2.0',
 
-  dbAccountTitle: 'Cloud Database Account',
-  dbSignedIn: 'Connected to Firestore',
-  dbSignInHint: 'Sign in with Google to save matches in Firestore and enable automatic Parquet uploads.',
-  dbSignInGoogleBtn: 'Sign in with Google',
-  dbSignOutBtn: 'Sign Out',
-  dbParquetTitle: 'Parquet Compilation & Hugging Face',
-  dbParquetDesc: 'Automatically compiles pending Firestore games into Parquet when the batch threshold is reached and uploads to Fahzan1096/Lingyun-data.',
-  dbThresholdLabel: 'Auto-compile batch threshold (games)',
-  dbCompileNowBtn: 'Compile Parquet & Upload Now',
-  dbRecentBatches: 'Recent Parquet Batches',
 };
 
 const ID: Translations = {
@@ -761,7 +739,6 @@ const ID: Translations = {
     'Atur tampilan, bahasa, perilaku papan, parameter default mesin UCI lokal, privasi kontribusi dataset gim, serta pemaketan lintas platform di satu tempat yang terstruktur.',
   settingsSecAppearance: 'Tampilan & Bahasa',
   settingsSecEngine: 'Mesin & UCI',
-  settingsSecDataset: 'Database & Parquet',
   settingsSecBuild: 'Build & Pasang',
   themeModeLabel: 'Tema Antarmuka',
   darkMode: 'Gelap',
@@ -802,16 +779,6 @@ const ID: Translations = {
   legalTabPrivacy: 'Privasi',
   legalTabLicense: 'Lisensi Apache-2.0',
 
-  dbAccountTitle: 'Akun Database Cloud',
-  dbSignedIn: 'Terhubung ke Firestore',
-  dbSignInHint: 'Masuk dengan Google untuk menyimpan gim ke Firestore dan mengaktifkan kompilasi Parquet otomatis.',
-  dbSignInGoogleBtn: 'Masuk dengan Google',
-  dbSignOutBtn: 'Keluar',
-  dbParquetTitle: 'Kompilasi Parquet & Hugging Face',
-  dbParquetDesc: 'Mengompilasi gim di Firestore ke format Parquet secara otomatis saat mencapai batas jumlah tertentu lalu mengunggahnya ke Fahzan1096/Lingyun-data.',
-  dbThresholdLabel: 'Batas otomatis kompilasi batch (jumlah gim)',
-  dbCompileNowBtn: 'Kompilasi Parquet & Upload Sekarang',
-  dbRecentBatches: 'Batch Parquet Terbaru',
 };
 
 const ZH: Translations = {
@@ -1022,7 +989,6 @@ const ZH: Translations = {
   settingsDesc: '在此统一管理界面外观、语言、棋盘选项、本地 UCI 引擎默认参数、对局数据集隐私与跨平台打包配置。',
   settingsSecAppearance: '外观与语言',
   settingsSecEngine: '引擎与 UCI',
-  settingsSecDataset: '数据库与 Parquet',
   settingsSecBuild: '打包与安装',
   themeModeLabel: '界面主题',
   darkMode: '深色',
@@ -1063,16 +1029,6 @@ const ZH: Translations = {
   legalTabPrivacy: '隐私说明',
   legalTabLicense: 'Apache-2.0 协议',
 
-  dbAccountTitle: '云端数据库账户',
-  dbSignedIn: '已连接 Firestore',
-  dbSignInHint: '使用 Google 登录以将对局保存至 Firestore，并启用自动 Parquet 编译上传。',
-  dbSignInGoogleBtn: '使用 Google 登录',
-  dbSignOutBtn: '退出登录',
-  dbParquetTitle: 'Parquet 编译与 Hugging Face 上传',
-  dbParquetDesc: '当 Firestore 待导出对局达到设定数量时，自动编译为 Parquet 并上传至 Fahzan1096/Lingyun-data。',
-  dbThresholdLabel: '自动编译批次阈值（局数）',
-  dbCompileNowBtn: '立即编译 Parquet 并上传',
-  dbRecentBatches: '最近上传的 Parquet 批次',
 };
 
 const JA: Translations = {
@@ -1286,7 +1242,6 @@ const JA: Translations = {
   settingsDesc: '外観、言語、盤面挙動、ローカル UCI エンジン設定、対局データセットのプライバシー管理、およびビルド手順を整理して管理します。',
   settingsSecAppearance: '外観と言語',
   settingsSecEngine: 'エンジン・UCI',
-  settingsSecDataset: 'データベース・Parquet',
   settingsSecBuild: 'ビルド・導入',
   themeModeLabel: '表示テーマ',
   darkMode: 'ダーク',
@@ -1327,16 +1282,6 @@ const JA: Translations = {
   legalTabPrivacy: 'プライバシー',
   legalTabLicense: 'Apache-2.0',
 
-  dbAccountTitle: 'クラウドデータベースアカウント',
-  dbSignedIn: 'Firestore に接続済み',
-  dbSignInHint: 'Google でログインすると対局が Firestore に保存され、一定数ごとに Parquet へ自動変換・アップロードされます。',
-  dbSignInGoogleBtn: 'Google でログイン',
-  dbSignOutBtn: 'ログアウト',
-  dbParquetTitle: 'Parquet 変換・Hugging Face 送信',
-  dbParquetDesc: 'Firestore の未出力対局が指定数に達すると自動で Parquet に変換し、Fahzan1096/Lingyun-data へアップロードします。',
-  dbThresholdLabel: '自動変換バッチしきい値（対局数）',
-  dbCompileNowBtn: '今すぐ Parquet 変換してアップロード',
-  dbRecentBatches: '最近の Parquet バッチ',
 };
 
 export const TRANSLATIONS: Record<LangCode, Translations> = {
