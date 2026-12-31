@@ -788,23 +788,9 @@ export default function App() {
 
     const id = window.setInterval(() => {
       if (currentChess.turn() === 'w') {
-        setWhiteClock((prev) => {
-          if (prev <= 1) {
-            setTimeoutWinner('b');
-            playChessSound('end', muted);
-            return 0;
-          }
-          return prev - 1;
-        });
+        setWhiteClock((prev) => Math.max(0, prev - 1));
       } else {
-        setBlackClock((prev) => {
-          if (prev <= 1) {
-            setTimeoutWinner('w');
-            playChessSound('end', muted);
-            return 0;
-          }
-          return prev - 1;
-        });
+        setBlackClock((prev) => Math.max(0, prev - 1));
       }
     }, 1000);
 
@@ -818,6 +804,39 @@ export default function App() {
     isAtLatest,
     muted,
     timePreset,
+  ]);
+
+  // Apply timeout once when a side's clock reaches zero.
+  useEffect(() => {
+    if (
+      activeTab !== 'play' ||
+      timePreset === 'unlimited' ||
+      clockPaused ||
+      gameOutcome.over ||
+      timeoutWinner !== null ||
+      historySans.length === 0 ||
+      !isAtLatest
+    ) {
+      return;
+    }
+    if (whiteClock === 0) {
+      setTimeoutWinner('b');
+      playChessSound('end', muted);
+    } else if (blackClock === 0) {
+      setTimeoutWinner('w');
+      playChessSound('end', muted);
+    }
+  }, [
+    activeTab,
+    blackClock,
+    clockPaused,
+    gameOutcome.over,
+    historySans.length,
+    isAtLatest,
+    muted,
+    timePreset,
+    timeoutWinner,
+    whiteClock,
   ]);
 
   // Keyboard arrow navigation
