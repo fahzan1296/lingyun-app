@@ -11,16 +11,9 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       VitePWA({
+        injectRegister: false,
         registerType: 'autoUpdate',
-        includeAssets: [
-          'favicon.ico',
-          'apple-touch-icon.png',
-          'icon.svg',
-          'pwa-192x192.png',
-          'pwa-512x512.png',
-          'pwa-maskable-512x512.png',
-          'books/Perfect2023.bin',
-        ],
+        includeAssets: [],
         manifest: {
           id: '/',
           name: 'Lingyun Chess Engine Studio',
@@ -55,7 +48,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,bin}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,ttf,bin}'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           runtimeCaching: [
             {

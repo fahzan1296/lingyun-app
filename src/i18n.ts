@@ -409,7 +409,7 @@ const EN: Translations = {
 
   selectivePickerTitle: 'Choose Your Active Model (Flagship or Built-in PeSTO)',
   selectivePickerDesc:
-    'Currently only the Flagship LY-Net v1 model (HM16-H1536-PW-OB8, 36.03 MiB) is published on GitHub Releases—Hugging Face hosts datasets only. Download the single Flagship .ly1 or stay on zero-download built-in PeSTO.',
+    'Flagship LY-Net v1 model (HM16-H1536-PW-OB8, 36.03 MiB) is bundled in packaged builds or available from GitHub Releases. You can also stay on zero-download built-in PeSTO.',
   activeNow: 'Active',
   activateModel: 'Use Model',
   downloadSingle: 'Fetch Single File',
@@ -666,7 +666,7 @@ const ID: Translations = {
 
   selectivePickerTitle: 'Pilih Model Aktif (Flagship atau PeSTO Bawaan)',
   selectivePickerDesc:
-    'Saat ini hanya tersedia model Flagship LY-Net v1 (HM16-H1536-PW-OB8, 36,03 MiB) di GitHub Releases—Hugging Face khusus menyimpan dataset saja. Unduh satu file Flagship dari GitHub Releases atau gunakan PeSTO bawaan tanpa unduh.',
+    'Model Flagship LY-Net v1 (HM16-H1536-PW-OB8, 36,03 MiB) telah disertakan di build paket atau tersedia di GitHub Releases. Anda juga dapat memakai PeSTO bawaan tanpa unduh.',
   activeNow: 'Aktif',
   activateModel: 'Pakai Model',
   downloadSingle: 'Ambil 1 File',
@@ -922,7 +922,7 @@ const ZH: Translations = {
 
   selectivePickerTitle: '选择当前评估模型（旗舰模型或内置 PeSTO）',
   selectivePickerDesc:
-    '当前官方仅在 GitHub Releases 发布旗舰模型 LY-Net v1 (HM16-H1536-PW-OB8, 36.03 MiB)，Hugging Face 仅用于托管数据集。可按需加载旗舰 .ly1 或直接使用零下载内置 PeSTO。',
+    '旗舰模型 LY-Net v1 (HM16-H1536-PW-OB8, 36.03 MiB) 已内置于打包版本，也可从 GitHub Releases 获取；亦可直接使用零下载内置 PeSTO。',
   activeNow: '当前使用',
   activateModel: '启用模型',
   downloadSingle: '仅下载此文件',
@@ -1172,7 +1172,7 @@ const JA: Translations = {
 
   selectivePickerTitle: '使用する評価モデルを選択（フラッグシップまたは内蔵 PeSTO）',
   selectivePickerDesc:
-    '現在、公式モデルは GitHub Releases のフラッグシップ LY-Net v1 (HM16-H1536-PW-OB8, 36.03 MiB) のみ公開されています（Hugging Face はデータセット専用）。必要に応じて単体読込、またはダウンロード不要の内蔵 PeSTO を利用できます。',
+    'フラッグシップ LY-Net v1 (HM16-H1536-PW-OB8, 36.03 MiB) はパッケージ版に同梱され、GitHub Releases からも取得できます。ダウンロード不要の内蔵 PeSTO も利用可能です。',
   activeNow: '使用中',
   activateModel: 'モデル切替',
   downloadSingle: '単体取得',

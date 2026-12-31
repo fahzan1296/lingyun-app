@@ -48,6 +48,11 @@ jobs:
         with:
           targets: ${{ matrix.target }}
 
+      - name: Fetch default model
+        run: |
+          mkdir -p public/models
+          curl -fL --retry 3 https://github.com/fahzan1296/lingyun/releases/latest/download/lingyun-model.ly1 -o public/models/lingyun-model.ly1
+
       - name: Install frontend deps
         run: npm ci --legacy-peer-deps
 
@@ -74,6 +79,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+
+      - name: Fetch default model
+        run: |
+          mkdir -p public/models
+          curl -fL --retry 3 https://github.com/fahzan1296/lingyun/releases/latest/download/lingyun-model.ly1 -o public/models/lingyun-model.ly1
 
       - name: Install frontend deps
         run: npm ci --legacy-peer-deps

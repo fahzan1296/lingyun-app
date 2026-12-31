@@ -1,5 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import { Capacitor } from '@capacitor/core';
+import { registerSW } from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
@@ -24,7 +26,7 @@ class AppErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-[#F5F1E8] dark:bg-[#141C24] text-[#141C24] dark:text-[#F5F1E8] p-6">
+        <div className="min-h-dvh flex items-center justify-center bg-[#F5F1E8] dark:bg-[#141C24] text-[#141C24] dark:text-[#F5F1E8] p-6">
           <div className="max-w-md rounded-lg border border-[#141C24]/15 dark:border-[#F5F1E8]/15 bg-[#FCFBF7] dark:bg-[#181B20] p-6 space-y-3">
             <h1 className="font-display text-lg font-semibold">Terjadi Kendala Aplikasi</h1>
             <p className="text-xs text-[#4E5A67] dark:text-[#B8C0CC] break-words">
@@ -46,8 +48,14 @@ class AppErrorBoundary extends React.Component<
 }
 
 // Service workers can serve stale assets inside the Android WebView.
-if ('serviceWorker' in navigator && 'Capacitor' in window) {
-  navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister()));
+if ('serviceWorker' in navigator) {
+  if (Capacitor.isNativePlatform()) {
+    void navigator.serviceWorker
+      .getRegistrations()
+      .then((regs) => regs.forEach((r) => void r.unregister()));
+  } else {
+    registerSW({ immediate: true });
+  }
 }
 createRoot(document.getElementById('root')!).render(
   <AppErrorBoundary>

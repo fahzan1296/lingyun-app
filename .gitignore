@@ -7,4 +7,5 @@ coverage/
 .env*
 src-tauri/target/
 src-tauri/gen/
+public/models/
 !.env.example

@@ -1,7 +1,6 @@
 // Selective single-model catalog for Lingyun.
 // Currently only the built-in PeSTO fallback (0 B) and the single Flagship LY-Net v1
 // model (HM16-H1536-PW-OB8, distributed exclusively via GitHub Releases) exist.
-// Hugging Face (Fahzan1096/Lingyun-data) hosts datasets only, not models.
 
 export type CatalogModelId = 'pesto-builtin' | 'hm16-h1536';
 
@@ -77,22 +76,36 @@ export async function fetchSingleModelWithProgress(
   const isOfficialRelease =
     parsed.hostname.toLowerCase() === 'github.com' &&
     parsed.pathname.startsWith('/fahzan1296/lingyun/releases/');
-  const requestUrl = isOfficialRelease
-    ? `/api/model?url=${encodeURIComponent(parsed.toString())}`
-    : parsed.toString();
 
   let response: Response;
-  try {
-    response = await fetch(requestUrl, {
-      method: 'GET',
-      mode: isOfficialRelease ? 'same-origin' : 'cors',
-      signal,
-    });
-  } catch (err) {
-    if ((err as Error)?.name === 'AbortError') throw err;
-    throw new Error(
-      'Direct browser fetch was blocked by CORS or network rules. Run the local server, or download lingyun-model.ly1 via GitHub Releases and load it locally.'
-    );
+  if (isOfficialRelease) {
+    try {
+      const bundled = await fetch('/models/lingyun-model.ly1', { signal });
+      const bundledType = bundled.headers.get('content-type') || '';
+      if (bundled.ok && !bundledType.includes('text/html')) {
+        response = bundled;
+      } else {
+        response = await fetch(`/api/model?url=${encodeURIComponent(parsed.toString())}`, {
+          method: 'GET',
+          mode: 'same-origin',
+          signal,
+        });
+      }
+    } catch (err) {
+      if ((err as Error)?.name === 'AbortError') throw err;
+      throw new Error(
+        'Bundled model is unavailable and browser fetch was blocked. Run the local server, or load lingyun-model.ly1 from local storage.'
+      );
+    }
+  } else {
+    try {
+      response = await fetch(parsed.toString(), { method: 'GET', mode: 'cors', signal });
+    } catch (err) {
+      if ((err as Error)?.name === 'AbortError') throw err;
+      throw new Error(
+        'Direct browser fetch was blocked by CORS or network rules. Download the .ly1 file and load it locally.'
+      );
+    }
   }
 
   const contentType = response.headers.get('content-type') || '';

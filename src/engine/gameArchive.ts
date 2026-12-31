@@ -1,4 +1,6 @@
-// Local-only Saved Games Archive stored in localStorage
+import { Capacitor } from '@capacitor/core';
+import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
 
 export interface SavedGameRecord {
   id: string;
@@ -48,12 +50,23 @@ export function deleteGameRecord(id: string): SavedGameRecord[] {
   return next;
 }
 
-export function downloadPgnFile(pgn: string, fileName: string): void {
+export async function downloadPgnFile(pgn: string, fileName: string): Promise<void> {
+  const finalName = fileName.endsWith('.pgn') ? fileName : `${fileName}.pgn`;
+  if (Capacitor.isNativePlatform()) {
+    const saved = await Filesystem.writeFile({
+      path: finalName,
+      data: pgn,
+      directory: Directory.Cache,
+      encoding: Encoding.UTF8,
+    });
+    await Share.share({ title: finalName, url: saved.uri });
+    return;
+  }
   const blob = new Blob([pgn], { type: 'application/x-chess-pgn;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = fileName.endsWith('.pgn') ? fileName : `${fileName}.pgn`;
+  a.download = finalName;
   a.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 0);
 }

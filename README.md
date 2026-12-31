@@ -24,7 +24,7 @@ Play · Analyze · Train models — fully offline on **Windows**, **Linux**, and
 | **Model Studio** | Load local `.ly1` weights or fetch from GitHub Releases |
 | **Analysis Tools** | Eval graph, threat inspector, position editor, MultiPV |
 | **Game Archive** | Save games locally as PGN |
-| **PWA + Desktop + Mobile** | Installable web app, Tauri desktop bundles, Capacitor Android APK |
+| **PWA + Desktop + Mobile** | Installable web app, Tauri desktop bundles, Capacitor Android APK with native storage/share, haptics, and back-button support |
 
 ---
 

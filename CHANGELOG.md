@@ -8,7 +8,11 @@
 
 ### Fixed
 - Natural piece-move audio and audio unlock on first user gesture.
-- GitHub release model downloads via same-origin proxy; strict UCI console validation.
+- GitHub release model downloads now prefer the bundled model and proxy fallback.
+- Strict UCI console validation.
+- Android PGN export via Filesystem/Share, haptic moves, and hardware Back handling.
+- Offline bundled fonts, proper icon sizes, mobile touch/overscroll CSS, and PWA registration.
+- Bundled flagship `.ly1` model in desktop and Android CI artifacts.
 
 
 ## [1.00.0] - 2026-12-30

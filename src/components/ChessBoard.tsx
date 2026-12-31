@@ -276,7 +276,7 @@ export const ChessBoard: React.FC<ChessBoardProps> = ({
 
       {/* 8x8 Board Container */}
       <div
-        className={`relative flex-1 aspect-square rounded-md overflow-hidden border shadow-sm ${
+        className={`chess-board-surface relative flex-1 aspect-square rounded-md overflow-hidden border shadow-sm ${
           editorMode
             ? 'border-[#B8965A] ring-1 ring-[#B8965A]/40'
             : 'border-[#141C24]/20 dark:border-[#F5F1E8]/15'

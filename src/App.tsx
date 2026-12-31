@@ -1,5 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Chess, type Square } from 'chess.js';
+import { Capacitor } from '@capacitor/core';
+import { App as NativeApp } from '@capacitor/app';
+import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import {
   Bookmark,
   BookmarkCheck,
@@ -459,6 +462,9 @@ export default function App() {
       else if (moveResult.san.startsWith('O-O')) playChessSound('castle', muted);
       else if (moveResult.captured) playChessSound('capture', muted);
       else playChessSound('move', muted);
+      if (Capacitor.isNativePlatform()) {
+        void Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
+      }
 
       return true;
     },
@@ -1245,8 +1251,31 @@ export default function App() {
     );
   };
 
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    const listener = NativeApp.addListener('backButton', ({ canGoBack }) => {
+      if (showArchive) {
+        setShowArchive(false);
+        return;
+      }
+      if (editorActive) {
+        setEditorActive(false);
+        return;
+      }
+      if (activeTab !== 'play') {
+        setActiveTab('play');
+        return;
+      }
+      if (canGoBack) window.history.back();
+      else void NativeApp.exitApp();
+    });
+    return () => {
+      void listener.then((handle) => handle.remove());
+    };
+  }, [activeTab, editorActive, showArchive]);
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F1E8] dark:bg-[#141C24] text-[#141C24] dark:text-[#F5F1E8]">
+    <div className="min-h-dvh flex flex-col bg-[#F5F1E8] dark:bg-[#141C24] text-[#141C24] dark:text-[#F5F1E8]">
       {/* Strictly 3-Zone Top Bar Contract (Desktop md+) & Compact Mobile Top Bar (< md) */}
       <header className="sticky top-0 z-30 h-[52px] md:h-16 border-b border-[#141C24]/12 dark:border-[#F5F1E8]/10 bg-[#F5F1E8]/95 dark:bg-[#141C24]/95 backdrop-blur-md">
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-8">
