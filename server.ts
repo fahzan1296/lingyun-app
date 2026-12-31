@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express, { type Request, type Response } from 'express';
 import path from 'node:path';
+import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -39,10 +40,12 @@ async function startServer() {
         res.status(upstream.status || 502).json({ error: 'Model download failed.' });
         return;
       }
-      const buffer = Buffer.from(await upstream.arrayBuffer());
       res.setHeader('Content-Type', 'application/octet-stream');
-      res.setHeader('Content-Length', String(buffer.byteLength));
-      res.send(buffer);
+      const length = upstream.headers.get('content-length');
+      if (length) res.setHeader('Content-Length', length);
+      Readable.from(upstream.body as unknown as AsyncIterable<Uint8Array>)
+        .on('error', () => res.destroy())
+        .pipe(res);
     } catch {
       res.status(502).json({ error: 'Model download failed.' });
     }
