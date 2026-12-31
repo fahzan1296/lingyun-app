@@ -624,7 +624,7 @@ export default function App() {
         getActiveModelId(),
       ]);
       setCachedModels(models);
-      setActiveModelIdState(savedActiveId);
+      setActiveModelIdState(savedActiveId || BUILTIN_PESTO_ID);
 
       let needBundledModel = !savedActiveId;
       if (savedActiveId && savedActiveId !== BUILTIN_PESTO_ID) {

@@ -154,7 +154,7 @@ export async function deleteCachedModel(id: string): Promise<void> {
 }
 
 export async function getActiveModelId(): Promise<string> {
-  if (typeof indexedDB === 'undefined') return BUILTIN_PESTO_ID;
+  if (typeof indexedDB === 'undefined') return '';
   try {
     const db = await openDb();
     return await new Promise((resolve) => {
@@ -163,15 +163,15 @@ export async function getActiveModelId(): Promise<string> {
       req.onsuccess = () => {
         db.close();
         const val = req.result as string | undefined;
-        resolve(val || BUILTIN_PESTO_ID);
+        resolve(val || '');
       };
       req.onerror = () => {
         db.close();
-        resolve(BUILTIN_PESTO_ID);
+        resolve('');
       };
     });
   } catch {
-    return BUILTIN_PESTO_ID;
+    return '';
   }
 }
 
