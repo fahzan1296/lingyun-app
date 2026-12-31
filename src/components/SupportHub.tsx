@@ -14,7 +14,6 @@ import {
   Star,
   Swords,
 } from 'lucide-react';
-import { HF_DATASET_REPO } from '../firebase';
 import type { Ly1Metadata } from '../engine/types';
 import type { LangCode, Translations } from '../i18n';
 
@@ -25,7 +24,6 @@ interface SupportHubProps {
   lang: LangCode;
   t: Translations;
   modelMeta: Ly1Metadata | null;
-  hfRepo?: string;
 }
 
 const AUTHOR_EMAIL = 'fahzandewantara323@gmail.com';
@@ -49,9 +47,7 @@ export const SupportHub: React.FC<SupportHubProps> = ({
   lang,
   t,
   modelMeta,
-  hfRepo = HF_DATASET_REPO,
 }) => {
-  const HF_DATASET_URL = `https://huggingface.co/datasets/${hfRepo}`;
   const [subTab, setSubTab] = useState<SupportTabId>(initialSubTab);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -157,7 +153,6 @@ export const SupportHub: React.FC<SupportHubProps> = ({
                 {[
                   { label: 'GitHub', href: REPO_URL },
                   { label: 'GitHub Releases', href: RELEASES_URL },
-                  { label: 'Dataset HF', href: HF_DATASET_URL },
                   { label: 'Docs', href: DOCS_URL },
                   { label: '@LingyunChess', href: LICHESS_BOT_URL },
                 ].map((link) => (
@@ -359,30 +354,17 @@ export const SupportHub: React.FC<SupportHubProps> = ({
 
               <section className="space-y-1.5">
                 <h3 className="text-sm font-semibold text-[#141C24] dark:text-[#F5F1E8]">
-                  2. Penyimpanan Pertandingan di Database
+                  2. Penyimpanan Lokal &amp; Sumber Model
                 </h3>
                 <p>
-                  Saat Anda masuk dengan akun Google, arsip pertandingan Anda disimpan di database
-                  aplikasi agar dapat diakses ulang di berbagai perangkat. Tanpa masuk akun, arsip
-                  tetap tersimpan di perangkat Anda saja.
+                  Arsip gim tersimpan lokal di perangkat Anda. Model resmi Lingyun tersedia melalui{' '}
+                  <strong>GitHub Releases</strong> (<code>fahzan1296/lingyun/releases</code>).
                 </p>
               </section>
 
               <section className="space-y-1.5">
                 <h3 className="text-sm font-semibold text-[#141C24] dark:text-[#F5F1E8]">
-                  3. Sumber Model &amp; Dataset Resmi
-                </h3>
-                <p>
-                  Model resmi Lingyun (varian Flagship) tersedia melalui{' '}
-                  <strong>GitHub Releases</strong> (<code>fahzan1296/lingyun/releases</code>), dan
-                  arsip batch dataset resmi dipelihara di{' '}
-                  <code>{hfRepo}</code>.
-                </p>
-              </section>
-
-              <section className="space-y-1.5">
-                <h3 className="text-sm font-semibold text-[#141C24] dark:text-[#F5F1E8]">
-                  4. Hak Cipta &amp; Kontak
+                  3. Hak Cipta &amp; Kontak
                 </h3>
                 <p>
                   &copy; 2026 Fahzan Dewantara (Lisensi Apache-2.0). Kontak:{' '}
@@ -404,29 +386,18 @@ export const SupportHub: React.FC<SupportHubProps> = ({
 
               <section className="space-y-1.5">
                 <h3 className="text-sm font-semibold text-[#141C24] dark:text-[#F5F1E8]">
-                  2. Game Storage in Database
+                  2. Local Storage &amp; Model Sources
                 </h3>
                 <p>
-                  When signed in with Google, your saved games are stored in the application
-                  database for cross-device access. Without signing in, saved games remain stored on
-                  your device.
+                  Saved games remain on your device in local browser storage. Official Lingyun
+                  weights are distributed via <strong>GitHub Releases</strong> (
+                  <code>fahzan1296/lingyun/releases</code>).
                 </p>
               </section>
 
               <section className="space-y-1.5">
                 <h3 className="text-sm font-semibold text-[#141C24] dark:text-[#F5F1E8]">
-                  3. Official Model &amp; Dataset Sources
-                </h3>
-                <p>
-                  Official Lingyun weights (Flagship model) are distributed via{' '}
-                  <strong>GitHub Releases</strong> (<code>fahzan1296/lingyun/releases</code>), and
-                  compiled Parquet batches are maintained at <code>{hfRepo}</code>.
-                </p>
-              </section>
-
-              <section className="space-y-1.5">
-                <h3 className="text-sm font-semibold text-[#141C24] dark:text-[#F5F1E8]">
-                  4. Copyright &amp; Contact
+                  3. Copyright &amp; Contact
                 </h3>
                 <p>
                   &copy; 2026 Fahzan Dewantara (Apache-2.0 License). Contact:{' '}

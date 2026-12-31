@@ -1,29 +1,12 @@
-import React, { useEffect, useState } from 'react';
-import type { User } from 'firebase/auth';
-import {
-  CloudUpload,
-  Cpu,
-  Database,
-  ExternalLink,
-  FileText,
-  LogIn,
-  LogOut,
-  Palette,
-  RefreshCw,
-} from 'lucide-react';
+import React, { useState } from 'react';
+import { Cpu, Palette } from 'lucide-react';
 import { BOARD_PALETTES, type BoardTheme } from './ChessBoard';
-import type {
-  FirestoreChessGame,
-  ParquetBatchRecord,
-} from '../engine/firestoreGames';
-import { HF_DATASET_REPO } from '../firebase';
 import type { EngineOptions } from '../engine/types';
 import { LANG_FULL_NAMES, type LangCode, type Translations } from '../i18n';
 
-export type SettingsSectionId = 'appearance' | 'engine' | 'database';
+export type SettingsSectionId = 'appearance' | 'engine';
 
 interface SettingsViewProps {
-  initialSection?: SettingsSectionId;
   lang: LangCode;
   t: Translations;
   isDark: boolean;
@@ -38,13 +21,6 @@ interface SettingsViewProps {
   analyzeDepth: number;
   analyzeMovetimeMs: number;
   options: EngineOptions;
-  user: User | null;
-  firestoreGames: FirestoreChessGame[];
-  parquetBatches: ParquetBatchRecord[];
-  hfRepo?: string;
-  parquetThreshold: number;
-  compilingParquet: boolean;
-  parquetFeedback: string | null;
   onChangeLang: (lang: LangCode) => void;
   onToggleDark: (dark: boolean) => void;
   onChangeBoardTheme: (theme: BoardTheme) => void;
@@ -58,11 +34,6 @@ interface SettingsViewProps {
   onChangeAnalyzeDepth: (d: number) => void;
   onChangeAnalyzeMovetime: (ms: number) => void;
   onUpdateOptions: (patch: Partial<EngineOptions>) => void;
-  onSignInGoogle: () => void;
-  onSignOut: () => void;
-  onChangeParquetThreshold: (count: number) => void;
-  onCompileAndUploadNow: () => void;
-  onOpenLegalPage: () => void;
 }
 
 const BOARD_THEMES: BoardTheme[] = ['walnut', 'slate', 'forest', 'stone'];
@@ -80,7 +51,6 @@ function formatMs(ms: number): string {
 }
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
-  initialSection = 'appearance',
   lang,
   t,
   isDark,
@@ -95,13 +65,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   analyzeDepth,
   analyzeMovetimeMs,
   options,
-  user,
-  firestoreGames,
-  parquetBatches,
-  hfRepo = HF_DATASET_REPO,
-  parquetThreshold,
-  compilingParquet,
-  parquetFeedback,
   onChangeLang,
   onToggleDark,
   onChangeBoardTheme,
@@ -115,25 +78,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onChangeAnalyzeDepth,
   onChangeAnalyzeMovetime,
   onUpdateOptions,
-  onSignInGoogle,
-  onSignOut,
-  onChangeParquetThreshold,
-  onCompileAndUploadNow,
-  onOpenLegalPage,
 }) => {
-  const [section, setSection] = useState<SettingsSectionId>(initialSection);
+  const [section, setSection] = useState<SettingsSectionId>('appearance');
 
-  useEffect(() => {
-    setSection(initialSection);
-  }, [initialSection]);
-
-  const pendingExportCount = firestoreGames.filter((g) => !g.exportedToHf).length;
-  const exportedCount = firestoreGames.filter((g) => g.exportedToHf).length;
 
   const sections: { id: SettingsSectionId; label: string; icon: React.ReactNode }[] = [
     { id: 'appearance', label: t.settingsSecAppearance, icon: <Palette className="w-4 h-4" /> },
     { id: 'engine', label: t.settingsSecEngine, icon: <Cpu className="w-4 h-4" /> },
-    { id: 'database', label: t.settingsSecDataset, icon: <Database className="w-4 h-4" /> },
   ];
 
   return (
@@ -490,200 +441,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
           )}
 
-          {section === 'database' && (
-            <div className="space-y-6">
-              {/* Account Card */}
-              <div className="rounded-lg border border-[#141C24]/12 dark:border-[#F5F1E8]/12 bg-[#FCFBF7] dark:bg-[#181B20] p-5 flex flex-wrap items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <h2 className="font-display text-lg font-semibold text-[#141C24] dark:text-[#F5F1E8]">
-                    {t.dbAccountTitle}
-                  </h2>
-                  <p className="text-xs text-[#4E5A67] dark:text-[#B8C0CC]">
-                    {user
-                      ? user.displayName || user.email || t.dbSignedIn
-                      : t.dbSignInHint}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  {user ? (
-                    <button
-                      type="button"
-                      onClick={onSignOut}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-md border border-[#141C24]/18 dark:border-[#F5F1E8]/18 text-xs font-medium text-[#141C24] dark:text-[#F5F1E8] hover:border-[#C83E2B] transition-colors"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      {t.dbSignOutBtn}
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={onSignInGoogle}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-md bg-[#B8965A] text-[#141C24] text-xs font-semibold hover:bg-[#c7a568] transition-colors"
-                    >
-                      <LogIn className="w-3.5 h-3.5" />
-                      {t.dbSignInGoogleBtn}
-                    </button>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={onOpenLegalPage}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-md border border-[#141C24]/15 dark:border-[#F5F1E8]/15 text-xs font-medium text-[#4E5A67] dark:text-[#B8C0CC] hover:border-[#B8965A] transition-colors"
-                  >
-                    <FileText className="w-3.5 h-3.5" />
-                    {t.legalTabTerms}
-                  </button>
-                </div>
-              </div>
-
-              {/* Firestore + Parquet Auto-Compile Pipeline */}
-              <div className="rounded-lg border border-[#141C24]/12 dark:border-[#F5F1E8]/12 bg-[#FCFBF7] dark:bg-[#181B20] p-5 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#141C24]/10 dark:border-[#F5F1E8]/10">
-                  <div>
-                    <h3 className="text-sm font-semibold text-[#141C24] dark:text-[#F5F1E8]">
-                      {t.dbParquetTitle}
-                    </h3>
-                    <p className="mt-0.5 text-xs text-[#4E5A67] dark:text-[#B8C0CC]">
-                      {t.dbParquetDesc}
-                    </p>
-                  </div>
-                  <a
-                    href={`https://huggingface.co/datasets/${hfRepo}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#B8965A] hover:underline whitespace-nowrap"
-                  >
-                    {hfRepo}
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-
-                {user && (
-                  <>
-                    <div className="grid grid-cols-3 gap-4">
-                      <div className="border-r border-[#141C24]/10 dark:border-[#F5F1E8]/10 pr-3">
-                        <div className="text-[11px] text-[#4E5A67] dark:text-[#B8C0CC]">
-                          {t.datasetTotalCount}
-                        </div>
-                        <div className="mt-0.5 font-mono text-xl font-semibold tabular-nums text-[#141C24] dark:text-[#F5F1E8]">
-                          {firestoreGames.length}
-                        </div>
-                      </div>
-                      <div className="border-r border-[#141C24]/10 dark:border-[#F5F1E8]/10 pr-3">
-                        <div className="text-[11px] text-[#4E5A67] dark:text-[#B8C0CC]">
-                          {t.datasetQueuedCount}
-                        </div>
-                        <div className="mt-0.5 font-mono text-xl font-semibold tabular-nums text-[#B8965A]">
-                          {pendingExportCount} / {parquetThreshold}
-                        </div>
-                      </div>
-                      <div>
-                        <div className="text-[11px] text-[#4E5A67] dark:text-[#B8C0CC]">
-                          {t.datasetSyncedCount}
-                        </div>
-                        <div className="mt-0.5 font-mono text-xl font-semibold tabular-nums text-[#16A34A]">
-                          {exportedCount}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Batch Threshold Selector */}
-                    <div className="space-y-2 pt-2 border-t border-[#141C24]/8 dark:border-[#F5F1E8]/8">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-[#4E5A67] dark:text-[#B8C0CC]">
-                          {t.dbThresholdLabel}
-                        </span>
-                        <span className="font-mono font-semibold tabular-nums text-[#141C24] dark:text-[#F5F1E8]">
-                          {parquetThreshold}
-                        </span>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        {[10, 25, 50, 100].map((val) => (
-                          <button
-                            key={val}
-                            type="button"
-                            onClick={() => onChangeParquetThreshold(val)}
-                            className={`px-3 py-1.5 rounded-sm font-mono text-xs tabular-nums border transition-colors ${
-                              parquetThreshold === val
-                                ? 'border-[#B8965A] bg-[#B8965A]/15 text-[#141C24] dark:text-[#F5F1E8] font-semibold'
-                                : 'border-[#141C24]/15 dark:border-[#F5F1E8]/15 text-[#4E5A67] dark:text-[#B8C0CC]'
-                            }`}
-                          >
-                            {val}
-                          </button>
-                        ))}
-                        <input
-                          type="number"
-                          min={5}
-                          max={500}
-                          value={parquetThreshold}
-                          onChange={(e) => onChangeParquetThreshold(Number(e.target.value))}
-                          className="w-20 min-h-[32px] px-2 rounded-sm border border-[#141C24]/15 dark:border-[#F5F1E8]/15 bg-[#F5F1E8]/60 dark:bg-[#141C24] font-mono text-xs tabular-nums text-[#141C24] dark:text-[#F5F1E8]"
-                        />
-                      </div>
-                    </div>
-
-                    {parquetFeedback && (
-                      <p className="text-xs text-[#B8965A]">{parquetFeedback}</p>
-                    )}
-
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        disabled={compilingParquet || pendingExportCount === 0}
-                        onClick={onCompileAndUploadNow}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-md bg-[#B8965A] text-[#141C24] text-xs font-semibold hover:bg-[#c7a568] disabled:opacity-40 transition-colors"
-                      >
-                        {compilingParquet ? (
-                          <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                        ) : (
-                          <CloudUpload className="w-3.5 h-3.5" />
-                        )}
-                        {compilingParquet ? t.syncingNow : t.dbCompileNowBtn}
-                      </button>
-                    </div>
-
-                    {parquetBatches.length > 0 && (
-                      <div className="pt-3 border-t border-[#141C24]/8 dark:border-[#F5F1E8]/8 space-y-2">
-                        <h4 className="text-xs font-semibold text-[#141C24] dark:text-[#F5F1E8]">
-                          {t.dbRecentBatches}
-                        </h4>
-                        <div className="divide-y divide-[#141C24]/8 dark:divide-[#F5F1E8]/8">
-                          {parquetBatches.slice(0, 5).map((b) => (
-                            <div
-                              key={b.batchId}
-                              className="py-2 flex items-center justify-between gap-3 text-xs"
-                            >
-                              <div className="min-w-0">
-                                <p className="font-mono text-[#141C24] dark:text-[#F5F1E8] truncate">
-                                  {b.fileName}
-                                </p>
-                                <p className="text-[11px] text-[#4E5A67] dark:text-[#B8C0CC] tabular-nums">
-                                  {b.gameCount} games · {new Date(b.createdAtMs).toLocaleDateString()}
-                                </p>
-                              </div>
-                              {b.commitUrl && (
-                                <a
-                                  href={b.commitUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-xs text-[#B8965A] hover:underline shrink-0 inline-flex items-center gap-1"
-                                >
-                                  HF
-                                  <ExternalLink className="w-3 h-3" />
-                                </a>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </>
-                )}
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </div>

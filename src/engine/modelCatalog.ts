@@ -22,8 +22,6 @@ export interface CatalogModelProfile {
 export const LINGYUN_RELEASES_URL = 'https://github.com/fahzan1296/lingyun/releases';
 export const LINGYUN_FLAGSHIP_ASSET_URL =
   'https://github.com/fahzan1296/lingyun/releases/latest/download/lingyun-model.ly1';
-export const LINGYUN_HF_DATASET_URL =
-  'https://huggingface.co/datasets/Fahzan1096/Lingyun-data';
 
 export const LINGYUN_MODEL_CATALOG: CatalogModelProfile[] = [
   {
@@ -76,17 +74,31 @@ export async function fetchSingleModelWithProgress(
     throw new Error('Only http:// or https:// URLs are supported for single-model fetching.');
   }
 
+  const isOfficialRelease =
+    parsed.hostname.toLowerCase() === 'github.com' &&
+    parsed.pathname.startsWith('/fahzan1296/lingyun/releases/');
+  const requestUrl = isOfficialRelease
+    ? `/api/model?url=${encodeURIComponent(parsed.toString())}`
+    : parsed.toString();
+
   let response: Response;
   try {
-    response = await fetch(parsed.toString(), {
+    response = await fetch(requestUrl, {
       method: 'GET',
-      mode: 'cors',
+      mode: isOfficialRelease ? 'same-origin' : 'cors',
       signal,
     });
   } catch (err) {
     if ((err as Error)?.name === 'AbortError') throw err;
     throw new Error(
-      'Direct browser fetch was blocked by CORS or network rules (common on GitHub Releases redirects). Download lingyun-model.ly1 via the GitHub Releases link, then select or drop the file locally below.'
+      'Direct browser fetch was blocked by CORS or network rules. Run the local server, or download lingyun-model.ly1 via GitHub Releases and load it locally.'
+    );
+  }
+
+  const contentType = response.headers.get('content-type') || '';
+  if (isOfficialRelease && response.ok && contentType.includes('text/html')) {
+    throw new Error(
+      'Model proxy is unavailable in this build. Download lingyun-model.ly1 from GitHub Releases and load it locally.'
     );
   }
 

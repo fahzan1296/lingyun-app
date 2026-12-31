@@ -37,19 +37,12 @@ import {
   type BoardArrow,
   type BoardTheme,
 } from './components/ChessBoard';
-import {
-  onAuthStateChanged,
-  signInWithPopup,
-  signOut,
-  type User,
-} from 'firebase/auth';
 import { EvalGraph } from './components/EvalGraph';
 import { ThreatInspector } from './components/ThreatInspector';
 import { ModelStudio } from './components/ModelStudio';
-import { SettingsView, type SettingsSectionId } from './components/SettingsView';
+import { SettingsView } from './components/SettingsView';
 import { SupportHub, type SupportTabId } from './components/SupportHub';
 import { PositionEditor, type EditorBrush } from './components/PositionEditor';
-import { ADMIN_EMAIL, auth, googleProvider, HF_DATASET_REPO } from './firebase';
 import {
   BUILTIN_PESTO_ID,
   deleteCachedModel,
@@ -62,21 +55,6 @@ import {
   type CachedModelSummary,
   type ModelSourceKind,
 } from './engine/modelStore';
-import {
-  compileAndUploadParquetBatch,
-  deleteGameFromFirestore,
-  ensureUserProfile,
-  fetchServerParquetConfig,
-  hasCustomParquetThreshold,
-  loadParquetBatches,
-  loadParquetThreshold,
-  loadPendingGamesForExport,
-  loadUserGamesFromFirestore,
-  saveGameToFirestore,
-  saveParquetThreshold,
-  type FirestoreChessGame,
-  type ParquetBatchRecord,
-} from './engine/firestoreGames';
 import {
   deleteGameRecord,
   downloadPgnFile,
@@ -251,7 +229,6 @@ const UNICODE_CAPTURED: Record<string, string> = {
 export default function App() {
   // Navigation, Language & Visual Preferences
   const [activeTab, setActiveTab] = useState<TabId>('play');
-  const [settingsSection, setSettingsSection] = useState<SettingsSectionId>('appearance');
   const [supportSubTab, setSupportSubTab] = useState<SupportTabId>('support');
   const [lang, setLang] = useState<LangCode>(() => {
     if (typeof window === 'undefined') return 'id';
@@ -305,16 +282,8 @@ export default function App() {
   const [timeoutWinner, setTimeoutWinner] = useState<'w' | 'b' | null>(null);
   const [hintMove, setHintMove] = useState<{ from: string; to: string } | null>(null);
 
-  // Firebase Auth, Firestore Archive & Automatic Parquet Batch State
-  const [user, setUser] = useState<User | null>(null);
-  const [authReady, setAuthReady] = useState<boolean>(false);
+  // Local Saved Games Archive State
   const [savedGames, setSavedGames] = useState<SavedGameRecord[]>(() => loadSavedGames());
-  const [firestoreGames, setFirestoreGames] = useState<FirestoreChessGame[]>([]);
-  const [parquetBatches, setParquetBatches] = useState<ParquetBatchRecord[]>([]);
-  const [serverHfRepo, setServerHfRepo] = useState<string>(HF_DATASET_REPO);
-  const [parquetThreshold, setParquetThreshold] = useState<number>(() => loadParquetThreshold());
-  const [compilingParquet, setCompilingParquet] = useState<boolean>(false);
-  const [parquetFeedback, setParquetFeedback] = useState<string | null>(null);
   const [showArchive, setShowArchive] = useState<boolean>(false);
   const [justSaved, setJustSaved] = useState<boolean>(false);
   const lastRecordedGameKeyRef = useRef<string | null>(null);
@@ -974,111 +943,6 @@ export default function App() {
     return c.pgn();
   };
 
-  const isAdmin = Boolean(user?.emailVerified && user.email === ADMIN_EMAIL);
-
-  const refreshCloudState = useCallback(
-    async (activeUser: User) => {
-      const adminFlag = Boolean(activeUser.emailVerified && activeUser.email === ADMIN_EMAIL);
-      await ensureUserProfile(activeUser);
-      const [games, batches] = await Promise.all([
-        loadUserGamesFromFirestore(activeUser.uid),
-        loadParquetBatches(activeUser.uid, adminFlag),
-      ]);
-      setFirestoreGames(games);
-      setParquetBatches(batches);
-    },
-    []
-  );
-
-  // Sync dataset repository & default batch threshold from server environment
-  useEffect(() => {
-    let active = true;
-    void fetchServerParquetConfig().then((cfg) => {
-      if (!active || !cfg) return;
-      const repoCandidate = (cfg.hfRepo || '').trim();
-      if (
-        repoCandidate &&
-        !repoCandidate.startsWith('hf_') &&
-        /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repoCandidate)
-      ) {
-        setServerHfRepo(repoCandidate);
-      }
-      if (
-        !hasCustomParquetThreshold() &&
-        Number.isFinite(cfg.defaultThreshold) &&
-        cfg.defaultThreshold >= 5 &&
-        cfg.defaultThreshold <= 500
-      ) {
-        setParquetThreshold(Math.round(cfg.defaultThreshold));
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  // Subscribe to Firebase Auth state and load user's Firestore archive
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (nextUser) => {
-      setUser(nextUser);
-      setAuthReady(true);
-      if (nextUser) {
-        void refreshCloudState(nextUser).catch((err) => {
-          console.error(err);
-        });
-      } else {
-        setFirestoreGames([]);
-        setParquetBatches([]);
-      }
-    });
-    return unsub;
-  }, [refreshCloudState]);
-
-  const handleSignInGoogle = async () => {
-    try {
-      await signInWithPopup(auth, googleProvider);
-    } catch (err) {
-      setParquetFeedback(err instanceof Error ? err.message : 'Gagal masuk dengan Google.');
-    }
-  };
-
-  const handleSignOut = async () => {
-    await signOut(auth);
-  };
-
-  const handleChangeParquetThreshold = (nextVal: number) => {
-    setParquetThreshold(saveParquetThreshold(nextVal));
-  };
-
-  const handleCompileAndUploadNow = useCallback(
-    async (overrideUser?: User) => {
-      const targetUser = overrideUser ?? user;
-      if (!targetUser || compilingParquet) return;
-      const adminFlag = Boolean(targetUser.emailVerified && targetUser.email === ADMIN_EMAIL);
-
-      setCompilingParquet(true);
-      setParquetFeedback(null);
-      try {
-        const pending = await loadPendingGamesForExport(targetUser.uid, adminFlag, 200);
-        if (pending.length === 0) {
-          setParquetFeedback('Tidak ada gim tertunda di Firestore.');
-          return;
-        }
-        const res = await compileAndUploadParquetBatch(targetUser, pending);
-        setParquetFeedback(
-          `${res.gameCount} gim dikompilasi & diunggah ke ${res.hfRepo} (${res.fileName})`
-        );
-        await refreshCloudState(targetUser);
-      } catch (err) {
-        setParquetFeedback(
-          err instanceof Error ? err.message : 'Gagal mengunggah Parquet ke Hugging Face.'
-        );
-      } finally {
-        setCompilingParquet(false);
-      }
-    },
-    [compilingParquet, refreshCloudState, user]
-  );
 
   const handleSaveCurrentGame = async () => {
     if (historySans.length === 0) return;
@@ -1101,31 +965,6 @@ export default function App() {
     setJustSaved(true);
     setTimeout(() => setJustSaved(false), 1800);
 
-    if (authReady && user) {
-      try {
-        await saveGameToFirestore(user, {
-          id: record.id,
-          title: record.title,
-          result: record.result,
-          termination: gameOutcome.title || 'Saved manually',
-          openingEco: activeOpening?.eco ?? 'A00',
-          openingName: record.opening,
-          plies: record.plies,
-          playMode,
-          engineBackend: record.backend,
-          engineDepth: customDepth,
-          engineMovetimeMs: customMovetimeMs,
-          timeControl:
-            timePreset === 'custom' ? `${customMinutes}+${customIncrement}` : timePreset,
-          startFen: record.startFen,
-          sans: record.sans,
-          pgn: record.pgn,
-        });
-        await refreshCloudState(user);
-      } catch (err) {
-        console.error(err);
-      }
-    }
   };
 
   const handleLoadSavedGame = (rec: SavedGameRecord) => {
@@ -1155,87 +994,8 @@ export default function App() {
     setActiveTab('analyze');
   };
 
-  // Automatically archive finished games to Firestore & trigger Parquet compile+HF upload when threshold is reached
-  useEffect(() => {
-    if (!gameOutcome.over || historySans.length === 0) return;
 
-    const dedupeKey = `${historyFens[0]}::${historySans.join(',')}::${gameOutcome.resultCode}`;
-    if (lastRecordedGameKeyRef.current === dedupeKey) return;
-    lastRecordedGameKeyRef.current = dedupeKey;
-
-    if (!authReady || !user) return;
-
-    const pgn = buildCurrentPgn();
-    void (async () => {
-      try {
-        await saveGameToFirestore(user, {
-          title: activeOpening
-            ? `${activeOpening.eco} ${activeOpening.name}`
-            : `Local Match (${historySans.length} plies)`,
-          result: gameOutcome.resultCode,
-          termination: gameOutcome.title,
-          openingEco: activeOpening?.eco ?? 'A00',
-          openingName: activeOpening?.name ?? 'Custom / Unclassified',
-          plies: historySans.length,
-          playMode,
-          engineBackend: modelMeta ? modelMeta.fileName : 'PeSTO PSQT',
-          engineDepth: customDepth,
-          engineMovetimeMs: customMovetimeMs,
-          timeControl:
-            timePreset === 'custom' ? `${customMinutes}+${customIncrement}` : timePreset,
-          startFen: historyFens[0] ?? START_FEN,
-          sans: [...historySans],
-          pgn,
-        });
-
-        const pending = await loadPendingGamesForExport(user.uid, isAdmin, parquetThreshold + 20);
-        if (pending.length >= parquetThreshold && navigator.onLine) {
-          const batchSlice = pending.slice(0, parquetThreshold);
-          await compileAndUploadParquetBatch(user, batchSlice);
-        }
-        await refreshCloudState(user);
-      } catch (err) {
-        console.error(err);
-      }
-    })();
-  }, [
-    activeOpening,
-    authReady,
-    customDepth,
-    customIncrement,
-    customMinutes,
-    customMovetimeMs,
-    gameOutcome.over,
-    gameOutcome.resultCode,
-    gameOutcome.title,
-    historyFens,
-    historySans,
-    isAdmin,
-    modelMeta,
-    parquetThreshold,
-    playMode,
-    refreshCloudState,
-    timePreset,
-    user,
-  ]);
-
-  const combinedArchiveGames = useMemo<SavedGameRecord[]>(() => {
-    if (!user || firestoreGames.length === 0) return savedGames;
-    const fromCloud: SavedGameRecord[] = firestoreGames.map((fg) => ({
-      id: fg.id,
-      savedAt: fg.createdAtMs,
-      title: fg.title,
-      result: fg.result,
-      opening: fg.openingName,
-      plies: fg.plies,
-      backend: fg.engineBackend,
-      pgn: fg.pgn,
-      startFen: fg.startFen,
-      sans: fg.sans,
-    }));
-    const cloudIds = new Set(fromCloud.map((c) => c.id));
-    return [...fromCloud, ...savedGames.filter((l) => !cloudIds.has(l.id))];
-  }, [firestoreGames, savedGames, user]);
+  const combinedArchiveGames = savedGames;
 
   const handleLoadModelFile = async (
     fileName: string,
@@ -1611,7 +1371,7 @@ export default function App() {
                 {renderClockBadge(bottomPlayerColor)}
               </div>
 
-              {/* Clean Board Utility Bar (Flip, Audio, Theme, Settings Shortcut & Move Stepper) */}
+              {/* Clean Board Utility Bar (Flip, Audio, Theme & Move Stepper) */}
               <div className="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-[#141C24]/10 dark:border-[#F5F1E8]/10">
                 <div className="flex items-center gap-1">
                   <button
@@ -1637,17 +1397,6 @@ export default function App() {
                     aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
                   >
                     {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSettingsSection('appearance');
-                      setActiveTab('settings');
-                    }}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-2 min-h-[40px] rounded-md text-xs font-medium text-[#4E5A67] dark:text-[#B8C0CC] hover:text-[#141C24] dark:hover:text-[#F5F1E8] hover:bg-[#141C24]/6 dark:hover:bg-[#F5F1E8]/8 transition-colors whitespace-nowrap"
-                  >
-                    <Settings className="w-3.5 h-3.5" />
-                    Tampilan
                   </button>
                 </div>
 
@@ -2170,11 +1919,6 @@ export default function App() {
                                   type="button"
                                   onClick={() => {
                                     setSavedGames(deleteGameRecord(g.id));
-                                    if (user && firestoreGames.some((fg) => fg.id === g.id)) {
-                                      void deleteGameFromFirestore(g.id).then(() =>
-                                        refreshCloudState(user)
-                                      );
-                                    }
                                   }}
                                   className="p-1.5 text-[#4E5A67] hover:text-[#C83E2B]"
                                   aria-label={t.delete}
@@ -2522,7 +2266,6 @@ export default function App() {
 
         {activeTab === 'settings' && (
           <SettingsView
-            initialSection={settingsSection}
             lang={lang}
             t={t}
             isDark={isDark}
@@ -2537,13 +2280,6 @@ export default function App() {
             analyzeDepth={analyzeDepth}
             analyzeMovetimeMs={analyzeMovetimeMs}
             options={options}
-            user={user}
-            firestoreGames={firestoreGames}
-            parquetBatches={parquetBatches}
-            hfRepo={serverHfRepo}
-            parquetThreshold={parquetThreshold}
-            compilingParquet={compilingParquet}
-            parquetFeedback={parquetFeedback}
             onChangeLang={setLang}
             onToggleDark={setIsDark}
             onChangeBoardTheme={setBoardTheme}
@@ -2557,14 +2293,6 @@ export default function App() {
             onChangeAnalyzeDepth={setAnalyzeDepth}
             onChangeAnalyzeMovetime={setAnalyzeMovetimeMs}
             onUpdateOptions={handleUpdateOptions}
-            onSignInGoogle={() => void handleSignInGoogle()}
-            onSignOut={() => void handleSignOut()}
-            onChangeParquetThreshold={handleChangeParquetThreshold}
-            onCompileAndUploadNow={() => void handleCompileAndUploadNow()}
-            onOpenLegalPage={() => {
-              setSupportSubTab('legal');
-              setActiveTab('support');
-            }}
           />
         )}
 
@@ -2574,7 +2302,6 @@ export default function App() {
             lang={lang}
             t={t}
             modelMeta={modelMeta}
-            hfRepo={serverHfRepo}
           />
         )}
       </main>

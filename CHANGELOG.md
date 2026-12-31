@@ -2,8 +2,13 @@
 
 ## [Unreleased]
 
-### Changed
-- CI builds Windows and Linux for x64/ARM64 plus an Android APK, with macOS support removed.
+### Removed
+- Cloud account, Firestore, Parquet upload, and backend API features; archives stay local.
+- Duplicate Settings shortcut from the board utility bar.
+
+### Fixed
+- Natural piece-move audio and audio unlock on first user gesture.
+- GitHub release model downloads via same-origin proxy; strict UCI console validation.
 
 
 ## [1.00.0] - 2026-12-30

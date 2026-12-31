@@ -90,7 +90,7 @@ src/engine/     In-browser chess engine (Web Worker), .ly1 loader, Polyglot book
 public/         Static assets + Perfect2023.bin
 src-tauri/      Tauri v2 desktop shell (Rust)
 capacitor.config.ts  Capacitor Android configuration
-server.ts       Optional Express server for cloud sync features
+server.ts       Local dev/static server with same-origin model download proxy
 ```
 
 Engine logic runs entirely client-side — no network required after loading a model.

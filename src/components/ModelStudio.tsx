@@ -71,8 +71,9 @@ export const ModelStudio: React.FC<ModelStudioProps> = ({
   const abortRef = useRef<AbortController | null>(null);
 
   const [dragging, setDragging] = useState(false);
-  const [uciInput, setUciInput] = useState('');
   const [showUciConsole, setShowUciConsole] = useState(false);
+  const [uciInput, setUciInput] = useState('');
+  const [uciError, setUciError] = useState<string | null>(null);
   const [customUrl, setCustomUrl] = useState('');
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const [fetchProgress, setFetchProgress] = useState<ModelFetchProgress | null>(null);
@@ -138,10 +139,39 @@ export const ModelStudio: React.FC<ModelStudioProps> = ({
     }
   };
 
+  const isValidUci = (raw: string): boolean => {
+    const tokens = raw.trim().split(/\s+/);
+    const head = tokens[0]?.toLowerCase() ?? '';
+    if (['uci', 'isready', 'ucinewgame', 'd', 'eval'].includes(head)) {
+      return tokens.length === 1;
+    }
+    if (head === 'bench') {
+      return tokens.length === 1 || (tokens.length === 2 && /^\d+$/.test(tokens[1]));
+    }
+    if (head === 'go') {
+      return (
+        tokens.length === 3 &&
+        ['depth', 'movetime'].includes(tokens[1].toLowerCase()) &&
+        /^\d+$/.test(tokens[2])
+      );
+    }
+    if (head === 'setoption') {
+      return /^setoption\s+name\s+.+\s+value\s+.+$/i.test(raw.trim());
+    }
+    return false;
+  };
+
   const submitUci = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = uciInput.trim();
     if (!trimmed) return;
+    if (!isValidUci(trimmed)) {
+      setUciError(
+        'Invalid UCI command. Use uci, isready, ucinewgame, d, eval, go depth N, go movetime N, bench [depth], or setoption name X value Y.'
+      );
+      return;
+    }
+    setUciError(null);
     onSendUci(trimmed);
     setUciInput('');
   };
@@ -463,7 +493,10 @@ export const ModelStudio: React.FC<ModelStudioProps> = ({
               <input
                 type="text"
                 value={uciInput}
-                onChange={(e) => setUciInput(e.target.value)}
+                onChange={(e) => {
+                  setUciInput(e.target.value);
+                  setUciError(null);
+                }}
                 placeholder={t.uciPlaceholder}
                 className="flex-1 min-h-[40px] px-3 rounded-md border border-[#141C24]/15 dark:border-[#F5F1E8]/15 bg-[#F5F1E8]/60 dark:bg-[#141C24] font-mono text-xs text-[#141C24] dark:text-[#F5F1E8] placeholder:text-[#4E5A67] dark:placeholder:text-[#7D8998] focus:outline-none focus:border-[#B8965A]"
               />
@@ -474,6 +507,11 @@ export const ModelStudio: React.FC<ModelStudioProps> = ({
                 {t.send}
               </button>
             </form>
+            {uciError && (
+              <p role="alert" className="px-3 pb-3 text-xs text-[#C83E2B]">
+                {uciError}
+              </p>
+            )}
           </div>
         )}
       </section>
