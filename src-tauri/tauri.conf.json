@@ -30,9 +30,7 @@
       "msi",
       "nsis",
       "deb",
-      "appimage",
-      "dmg",
-      "app"
+      "appimage"
     ],
     "externalBin": [],
     "resources": [],

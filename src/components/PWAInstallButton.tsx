@@ -68,11 +68,11 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
               <p className="mt-2 text-sm text-[#4E5A67] dark:text-[#B8C0CC] leading-relaxed">
                 {isIOS
                   ? 'Tap Share in Safari, then choose Add to Home Screen to launch Lingyun fullscreen with offline local engine support.'
-                  : 'Use your browser address bar install icon (Chrome, Edge, or Brave on Android, Windows, Linux, or macOS) to install Lingyun as a standalone offline application.'}
+                  : 'Use your browser address bar install icon (Chrome, Edge, or Brave on Android, Windows, or Linux) to install Lingyun as a standalone offline application.'}
               </p>
               <div className="mt-4 pt-3 border-t border-[#141C24]/10 dark:border-[#F5F1E8]/10 text-xs text-[#4E5A67] dark:text-[#B8C0CC] space-y-1.5">
                 <p>Android Chrome: Menu (⋮) → Install app / Add to Home screen</p>
-                <p>Windows / Linux / macOS: Address bar Install icon → Install</p>
+                <p>Windows / Linux: Address bar Install icon → Install</p>
               </div>
               <button
                 type="button"

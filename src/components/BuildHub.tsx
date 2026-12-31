@@ -3,7 +3,7 @@ import { Copy, Check, Smartphone, Monitor, Terminal } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 import type { Translations } from '../i18n';
 
-type TargetOs = 'android' | 'windows' | 'linux' | 'macos';
+type TargetOs = 'android' | 'windows' | 'linux';
 
 interface PlatformSpec {
   id: TargetOs;
@@ -68,23 +68,6 @@ const PLATFORMS: PlatformSpec[] = [
       {
         title: '2. Bundle Linux AppImage and Debian package',
         command: 'npm install -D @tauri-apps/cli\nnpx tauri build --bundles appimage,deb',
-      },
-    ],
-  },
-  {
-    id: 'macos',
-    label: 'macOS',
-    deliverables: 'Tauri v2 .dmg / .app bundle (Apple Silicon NEON + Intel)',
-    rustTriple: 'aarch64-apple-darwin',
-    steps: [
-      {
-        title: '1. Compile Lingyun Rust UCI engine for Apple Silicon (NEON SIMD)',
-        command:
-          'cd lingyun\nRUSTFLAGS="-C target-cpu=native" cargo build --release --bin lingyun\nmkdir -p ../src-tauri/binaries\ncp target/release/lingyun ../src-tauri/binaries/lingyun-aarch64-apple-darwin',
-      },
-      {
-        title: '2. Bundle macOS Universal .dmg installer',
-        command: 'npm install -D @tauri-apps/cli\nnpx tauri build --bundles dmg',
       },
     ],
   },
@@ -225,7 +208,7 @@ export const BuildHub: React.FC<BuildHubProps> = ({ t }) => {
           <p className="text-xs text-[#4E5A67] dark:text-[#B8C0CC] leading-relaxed">
             <span className="font-mono">src-tauri/tauri.conf.json</span> is pre-configured to bundle
             the native Rust <span className="font-mono">lingyun</span> binary alongside this UI for
-            Windows, Linux, and macOS.
+            Windows and Linux (x64 and ARM64).
           </p>
         </div>
 

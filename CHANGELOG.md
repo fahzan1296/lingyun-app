@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- CI builds Windows and Linux for x64/ARM64 plus an Android APK, with macOS support removed.
+
+
 ## [1.00.0] - 2026-12-30
 
 ### Added

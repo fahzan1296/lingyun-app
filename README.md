@@ -7,7 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/fahzan1296/lingyun-app?style=flat-square)](https://github.com/fahzan1296/lingyun-app/releases)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](LICENSE)
 
-Play · Analyze · Train models — fully offline on **Windows**, **Linux**, **macOS**, and **Android**.
+Play · Analyze · Train models — fully offline on **Windows**, **Linux**, and **Android**.
 
 </div>
 
@@ -34,10 +34,9 @@ Grab prebuilt binaries from [GitHub Releases](https://github.com/fahzan1296/ling
 
 | Platform | Artifacts |
 |---|---|
-| Windows | `.msi`, NSIS `.exe` installer |
-| Linux | `.deb`, `.AppImage` |
-| macOS | `.dmg`, `.app` bundle |
-| Android | Debug `.apk` (Capacitor build) |
+| Windows | `.msi`, NSIS `.exe` installer (x64, ARM64) |
+| Linux | `.deb`, `.AppImage` (x64, ARM64) |
+| Android | `.apk` (arm64-v8a, armeabi-v7a, x86, x86_64) |
 
 ### Model Weights
 

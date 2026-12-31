@@ -1,5 +1,5 @@
 // Dedicated Web Worker for Lingyun Local Chess Engine
-// Runs 100% locally in-browser (zero cloud calls) on Android, Windows, Linux, and macOS.
+// Runs 100% locally in-browser (zero cloud calls) on Android, Windows, and Linux.
 // Features: Iterative Deepening, Killer Moves, History Heuristic, LMR, Quiescence,
 // Transposition Table, MultiPV, Skill Calibration, Polyglot Perfect2023.bin, LY-Net v1 (.ly1), and UCI host.
 
