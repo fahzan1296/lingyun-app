@@ -661,6 +661,10 @@ function handleUciCommand(raw: string, currentFen: string): void {
       else if (lower === 'moveoverhead') options.moveOverhead = Math.max(0, Math.min(1000, Number(optVal) || 0));
       else if (lower === 'skilllevel') options.skillLevel = Math.max(1, Math.min(20, Number(optVal) || 20));
       else if (lower === 'bookmaxplies') options.bookMaxPlies = Math.max(0, Math.min(30, Number(optVal) || 16));
+      else {
+        emit({ type: 'uci_output', lines: [`info string unknown option: ${optName}`] });
+        return;
+      }
       emit({ type: 'uci_output', lines: [`info string set ${optName} = ${optVal}`] });
       return;
     }

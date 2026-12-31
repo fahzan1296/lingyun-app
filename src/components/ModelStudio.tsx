@@ -156,7 +156,18 @@ export const ModelStudio: React.FC<ModelStudioProps> = ({
       );
     }
     if (head === 'setoption') {
-      return /^setoption\s+name\s+.+\s+value\s+.+$/i.test(raw.trim());
+      const match = /^setoption\s+name\s+(.+?)\s+value\s+(.+)$/i.exec(raw.trim());
+      if (!match) return false;
+      const optionName = match[1].trim().toLowerCase();
+      return [
+        'hash',
+        'multipv',
+        'uci_showwdl',
+        'contempt',
+        'moveoverhead',
+        'skilllevel',
+        'bookmaxplies',
+      ].includes(optionName);
     }
     return false;
   };
