@@ -35,7 +35,10 @@ async function startServer() {
       return;
     }
     try {
-      const upstream = await fetch(target, { redirect: 'follow' });
+      const upstream = await fetch(target, {
+        redirect: 'follow',
+        signal: AbortSignal.timeout(120_000),
+      });
       if (!upstream.ok || !upstream.body) {
         res.status(upstream.status || 502).json({ error: 'Model download failed.' });
         return;
