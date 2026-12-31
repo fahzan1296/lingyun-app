@@ -244,23 +244,6 @@ export interface Translations {
   termsReviewBtn: string;
   termsAcceptedStatus: string;
   termsPendingStatus: string;
-  datasetConsentLabel: string;
-  datasetConsentDesc: string;
-  autoSaveGamesLabel: string;
-  autoSaveGamesDesc: string;
-  contributorAliasLabel: string;
-  contributorAliasPlaceholder: string;
-  syncEndpointLabel: string;
-  syncEndpointDesc: string;
-  datasetVaultTitle: string;
-  datasetQueuedCount: string;
-  datasetSyncedCount: string;
-  datasetTotalCount: string;
-  syncNowBtn: string;
-  syncingNow: string;
-  exportJsonlBtn: string;
-  exportDatasetPgnBtn: string;
-  clearDatasetBtn: string;
   legalTabTerms: string;
   legalTabPrivacy: string;
   legalTabLicense: string;
@@ -479,7 +462,7 @@ const EN: Translations = {
 
   settingsTitle: 'Application Settings',
   settingsDesc:
-    'Configure appearance, language, board behavior, local UCI engine defaults, dataset contribution privacy, and native cross-platform packaging in one structured workspace.',
+    'Configure appearance, language, board behavior, local UCI engine defaults, and native cross-platform packaging in one structured workspace.',
   settingsSecAppearance: 'Appearance & Language',
   settingsSecEngine: 'Engine & UCI',
   settingsSecBuild: 'Build & Install',
@@ -501,23 +484,6 @@ const EN: Translations = {
   termsReviewBtn: 'Read Terms & Conditions',
   termsAcceptedStatus: 'Active',
   termsPendingStatus: 'Pending',
-  datasetConsentLabel: 'Database Storage',
-  datasetConsentDesc: '',
-  autoSaveGamesLabel: 'Auto-Save Games',
-  autoSaveGamesDesc: '',
-  contributorAliasLabel: 'Alias',
-  contributorAliasPlaceholder: '',
-  syncEndpointLabel: 'Endpoint',
-  syncEndpointDesc: '',
-  datasetVaultTitle: 'Database & Parquet',
-  datasetQueuedCount: 'Pending Parquet',
-  datasetSyncedCount: 'Uploaded to HF',
-  datasetTotalCount: 'Saved in DB',
-  syncNowBtn: 'Upload Now',
-  syncingNow: 'Compiling & uploading...',
-  exportJsonlBtn: 'Export JSONL',
-  exportDatasetPgnBtn: 'Export PGN',
-  clearDatasetBtn: 'Clear',
   legalTabTerms: 'Terms & Conditions',
   legalTabPrivacy: 'Privacy',
   legalTabLicense: 'Apache-2.0',
@@ -736,7 +702,7 @@ const ID: Translations = {
 
   settingsTitle: 'Pengaturan Aplikasi',
   settingsDesc:
-    'Atur tampilan, bahasa, perilaku papan, parameter default mesin UCI lokal, privasi kontribusi dataset gim, serta pemaketan lintas platform di satu tempat yang terstruktur.',
+    'Atur tampilan, bahasa, perilaku papan, parameter default mesin UCI lokal, serta pemaketan lintas platform di satu tempat yang terstruktur.',
   settingsSecAppearance: 'Tampilan & Bahasa',
   settingsSecEngine: 'Mesin & UCI',
   settingsSecBuild: 'Build & Pasang',
@@ -758,23 +724,6 @@ const ID: Translations = {
   termsReviewBtn: 'Baca Syarat & Ketentuan',
   termsAcceptedStatus: 'Aktif',
   termsPendingStatus: 'Menunggu',
-  datasetConsentLabel: 'Penyimpanan Database',
-  datasetConsentDesc: '',
-  autoSaveGamesLabel: 'Simpan Otomatis',
-  autoSaveGamesDesc: '',
-  contributorAliasLabel: 'Alias',
-  contributorAliasPlaceholder: '',
-  syncEndpointLabel: 'Endpoint',
-  syncEndpointDesc: '',
-  datasetVaultTitle: 'Database & Parquet',
-  datasetQueuedCount: 'Antrean Parquet',
-  datasetSyncedCount: 'Terunggah ke HF',
-  datasetTotalCount: 'Tersimpan di DB',
-  syncNowBtn: 'Unggah Sekarang',
-  syncingNow: 'Mengompilasi & mengunggah...',
-  exportJsonlBtn: 'Ekspor JSONL',
-  exportDatasetPgnBtn: 'Ekspor PGN',
-  clearDatasetBtn: 'Bersihkan',
   legalTabTerms: 'Syarat & Ketentuan',
   legalTabPrivacy: 'Privasi',
   legalTabLicense: 'Lisensi Apache-2.0',
@@ -986,7 +935,7 @@ const ZH: Translations = {
     '本项目采用 Apache-2.0 协议。再分发或衍生作品请保留 Fahzan Dewantara (Lingyun) 的版权与 NOTICE 署名声明。',
 
   settingsTitle: '应用设置',
-  settingsDesc: '在此统一管理界面外观、语言、棋盘选项、本地 UCI 引擎默认参数、对局数据集隐私与跨平台打包配置。',
+  settingsDesc: '在此统一管理界面外观、语言、棋盘选项、本地 UCI 引擎默认参数与跨平台打包配置。',
   settingsSecAppearance: '外观与语言',
   settingsSecEngine: '引擎与 UCI',
   settingsSecBuild: '打包与安装',
@@ -1008,23 +957,6 @@ const ZH: Translations = {
   termsReviewBtn: '阅读使用条款',
   termsAcceptedStatus: '已生效',
   termsPendingStatus: '待确认',
-  datasetConsentLabel: '数据库存储',
-  datasetConsentDesc: '',
-  autoSaveGamesLabel: '自动保存',
-  autoSaveGamesDesc: '',
-  contributorAliasLabel: '署名',
-  contributorAliasPlaceholder: '',
-  syncEndpointLabel: '端点',
-  syncEndpointDesc: '',
-  datasetVaultTitle: '数据库与 Parquet',
-  datasetQueuedCount: '待编译',
-  datasetSyncedCount: '已上传至 HF',
-  datasetTotalCount: '已存数据库',
-  syncNowBtn: '立即上传',
-  syncingNow: '编译与上传中...',
-  exportJsonlBtn: '导出 JSONL',
-  exportDatasetPgnBtn: '导出 PGN',
-  clearDatasetBtn: '清空',
   legalTabTerms: '使用条款',
   legalTabPrivacy: '隐私说明',
   legalTabLicense: 'Apache-2.0 协议',
@@ -1239,7 +1171,7 @@ const JA: Translations = {
     'Apache-2.0 ライセンスの下で公開されています。再配布や派生作品では Fahzan Dewantara (Lingyun) の著作権および NOTICE を保持してください。',
 
   settingsTitle: 'アプリケーション設定',
-  settingsDesc: '外観、言語、盤面挙動、ローカル UCI エンジン設定、対局データセットのプライバシー管理、およびビルド手順を整理して管理します。',
+  settingsDesc: '外観、言語、盤面挙動、ローカル UCI エンジン設定、およびビルド手順を整理して管理します。',
   settingsSecAppearance: '外観と言語',
   settingsSecEngine: 'エンジン・UCI',
   settingsSecBuild: 'ビルド・導入',
@@ -1261,23 +1193,6 @@ const JA: Translations = {
   termsReviewBtn: '利用規約を読む',
   termsAcceptedStatus: '有効',
   termsPendingStatus: '保留',
-  datasetConsentLabel: 'データベース保存',
-  datasetConsentDesc: '',
-  autoSaveGamesLabel: '自動保存',
-  autoSaveGamesDesc: '',
-  contributorAliasLabel: '表示名',
-  contributorAliasPlaceholder: '',
-  syncEndpointLabel: 'エンドポイント',
-  syncEndpointDesc: '',
-  datasetVaultTitle: 'データベース・Parquet',
-  datasetQueuedCount: 'コンパイル待ち',
-  datasetSyncedCount: 'HF 送信済',
-  datasetTotalCount: 'DB 保存済',
-  syncNowBtn: '今すぐ送信',
-  syncingNow: 'Parquet 変換・送信中...',
-  exportJsonlBtn: 'JSONL 出力',
-  exportDatasetPgnBtn: 'PGN 出力',
-  clearDatasetBtn: '消去',
   legalTabTerms: '利用規約',
   legalTabPrivacy: 'プライバシー',
   legalTabLicense: 'Apache-2.0',
