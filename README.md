@@ -69,7 +69,7 @@ npx tauri build    # produces installers under src-tauri/target/release/bundle/
 
 ### Build Android APK
 
-Requires JDK 17 + Android SDK.
+Requires JDK 21 + Android SDK.
 
 ```sh
 npm run build
