@@ -504,6 +504,7 @@ export default function App() {
           const pending = pendingModelSaveRef.current;
           if (pending) {
             pendingModelSaveRef.current = null;
+            setActiveModelIdState(pending.id);
             void (async () => {
               try {
                 await saveCachedModel({
@@ -518,10 +519,9 @@ export default function App() {
                   savedAt: Date.now(),
                   buffer: pending.buffer,
                 });
-                setActiveModelIdState(pending.id);
                 setCachedModels(await listCachedModels());
               } catch {
-                // Storage quota full on small device
+                // Storage quota full: the loaded model remains active for this session.
               }
             })();
           }
@@ -1929,12 +1929,12 @@ export default function App() {
                         </button>
                         <button
                           type="button"
-                          onClick={() =>
-                            downloadPgnFile(
+                          onClick={() => {
+                            void downloadPgnFile(
                               buildCurrentPgn(),
                               `lingyun-${new Date().toISOString().slice(0, 10)}.pgn`
-                            )
-                          }
+                            ).catch((err) => console.error('PGN export failed', err));
+                          }}
                           disabled={historySans.length === 0}
                           className="inline-flex items-center gap-1 text-[#4E5A67] dark:text-[#B8C0CC] hover:text-[#141C24] dark:hover:text-[#F5F1E8] disabled:opacity-40"
                           title={t.exportPgnFile}
