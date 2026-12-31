@@ -643,6 +643,33 @@ export default function App() {
           await setActiveModelId(BUILTIN_PESTO_ID);
         }
       }
+
+      if (!savedActiveId) {
+        try {
+          const res = await fetch('/models/lingyun-model.ly1');
+          const type = res.headers.get('content-type') || '';
+          if (res.ok && !type.includes('text/html')) {
+            const buffer = await res.arrayBuffer();
+            if (buffer.byteLength > 64) {
+              const id = 'catalog-hm16-h1536';
+              pendingModelSaveRef.current = {
+                id,
+                catalogId: 'hm16-h1536',
+                fileName: 'lingyun-model.ly1',
+                buffer: buffer.slice(0),
+                source: 'local-file',
+              };
+              const clone = buffer.slice(0);
+              worker.postMessage(
+                { type: 'load_model', fileName: 'lingyun-model.ly1', buffer: clone } satisfies WorkerCommand,
+                [clone]
+              );
+            }
+          }
+        } catch {
+          // Bundled model is optional in development builds
+        }
+      }
     };
 
     void boot();
