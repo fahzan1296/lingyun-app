@@ -626,6 +626,7 @@ export default function App() {
       setCachedModels(models);
       setActiveModelIdState(savedActiveId);
 
+      let needBundledModel = !savedActiveId;
       if (savedActiveId && savedActiveId !== BUILTIN_PESTO_ID) {
         const activeRec = await getCachedModel(savedActiveId);
         if (activeRec) {
@@ -641,10 +642,11 @@ export default function App() {
         } else {
           setActiveModelIdState(BUILTIN_PESTO_ID);
           await setActiveModelId(BUILTIN_PESTO_ID);
+          needBundledModel = true;
         }
       }
 
-      if (!savedActiveId) {
+      if (needBundledModel) {
         try {
           const res = await fetch('/models/lingyun-model.ly1');
           const type = res.headers.get('content-type') || '';
