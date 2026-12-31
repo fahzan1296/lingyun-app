@@ -146,6 +146,8 @@ export const ModelStudio: React.FC<ModelStudioProps> = ({
     setUciInput('');
   };
 
+  return (
+
     <div className="max-w-4xl mx-auto space-y-6 pb-24">
       <div>
         <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#141C24] dark:text-[#F5F1E8] tracking-tight">
